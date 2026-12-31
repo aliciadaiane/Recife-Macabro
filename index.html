@@ -15,6 +15,25 @@
 
     <div id="mapa"></div>
 
+    <form id="form-lenda">
+        <h2>Adicionar lenda</h2>
+        <p>Clique no mapa para escolher o local</p>
+
+        <input id="nome" placeholder="Nome da lenda/acontecimento" required>
+        <input id="data" placeholder="data">
+        <textarea id="detalhes" placeholder="Detalhes"></textarea>
+
+        <select id="formato" required>
+            <option value="">Formato...</option>
+            <option>Casa</option>
+            <option>Casarão</option>
+            <option>Monumento</option>
+            <option>Prédio</option>
+        </select>
+
+        <button type="submit">Adicionar</button>
+    </form>
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="script.js"></script>
     

@@ -21,8 +21,55 @@ const estrela = L.divIcon({
     iconSize:[30,30]
 });
 
-for(const lenda of lendas){
-    L.marker(lenda.coordenadas, {icon: estrela})
+ function limpar(texto) {
+        return texto
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;');
+
+    }
+
+function criarEstrela(lenda){
+    L.marker(lenda.coordenadas, { icon: estrela })
     .addTo(mapa)
-    .bindPopup(`<h3>${lenda.nome}</h3> <p>${lenda.formato}, ${lenda.data}</p> <p>${lenda.detalhes}</p>`);
+    .bindPopup(`<h3>${limpar(lenda.nome)}</h3> <p>${limpar(lenda.formato)}, ${limpar(lenda.data)}</p>
+        <p>${limpar(lenda.detalhes)}</p>`);
 }
+
+for(const lenda of lendas){
+    criarEstrela(lenda);
+}
+
+let localEscolhido = null;
+let marca = null
+
+mapa.on('click',function (evento) {
+    localEscolhido = evento.latlng;
+    if(marca) marca.remove();
+    marca = L.marker(localEscolhido).addTo(mapa);
+
+});
+
+const form = document.getElementById('form-lenda');
+
+form.addEventListener('submit', function (evento){
+    evento.preventDefault();
+
+    if(!localEscolhido){
+        alert('Clique no mapa para escolher o local');
+        return;
+    }
+
+    const novaLenda = {
+        nome: document.getElementById('nome').value,
+        coordenadas: localEscolhido,
+        data: document.getElementById('data').value,
+        formato: document.getElementById('formato').value,
+        detalhes: document.getElementById('detalhes').value,
+    };
+
+    criarEstrela(novaLenda);
+    form.reset();
+    marca.remove();
+    localEscolhido = null;
+});
